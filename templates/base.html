@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Hotel Management System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-hotel"></i>
+            <span>SmartHotel</span>
+        </div>
+        <nav>
+    <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+    </a>
+    <a href="{{ url_for('rooms') }}" class="nav-link {% if 'room' in request.endpoint %}active{% endif %}">
+        <i class="fas fa-door-open"></i> Rooms
+    </a>
+    <a href="{{ url_for('guests') }}" class="nav-link {% if 'guest' in request.endpoint %}active{% endif %}">
+        <i class="fas fa-users"></i> Guests
+    </a>
+    <a href="{{ url_for('reservations') }}" class="nav-link {% if 'reservation' in request.endpoint %}active{% endif %}">
+        <i class="fas fa-calendar-check"></i> Reservations
+    </a>
+    <a href="{{ url_for('billing') }}" class="nav-link {% if 'bill' in request.endpoint %}active{% endif %}">
+        <i class="fas fa-file-invoice-dollar"></i> Billing
+    </a>
+    {% if session.role == 'Admin' %}
+    <a href="{{ url_for('reports') }}" class="nav-link {% if request.endpoint=='reports' %}active{% endif %}">
+        <i class="fas fa-chart-bar"></i> Reports
+    </a>
+    <a href="{{ url_for('staff') }}" class="nav-link {% if 'staff' in request.endpoint %}active{% endif %}">
+        <i class="fas fa-user-shield"></i> Staff
+    </a>
+    {% endif %}
+</nav>
+        <div class="sidebar-footer">
+            <i class="fas fa-user-circle"></i>
+            <div>
+                <div class="user-name">{{ session.full_name }}</div>
+                <div class="user-role">{{ session.role }}</div>
+            </div>
+            <a href="{{ url_for('logout') }}" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                <i class="fas fa-{% if category=='success' %}check-circle{% elif category=='error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

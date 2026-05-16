@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Smart Hotel{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-icon"><i class="fas fa-door-open"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ total_rooms }}</div>
+            <div class="stat-label">Total Rooms</div>
+        </div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ available_rooms }}</div>
+            <div class="stat-label">Available Rooms</div>
+        </div>
+    </div>
+    <div class="stat-card red">
+        <div class="stat-icon"><i class="fas fa-bed"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ occupied_rooms }}</div>
+            <div class="stat-label">Occupied Rooms</div>
+        </div>
+    </div>
+    <div class="stat-card yellow">
+        <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ pending_reservations }}</div>
+            <div class="stat-label">Active Reservations</div>
+        </div>
+    </div>
+    <div class="stat-card purple">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ total_guests }}</div>
+            <div class="stat-label">Total Guests</div>
+        </div>
+    </div>
+    <div class="stat-card teal">
+        <div class="stat-icon"><i class="fas fa-peso-sign"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">₱{{ "{:,.2f}".format(total_revenue) }}</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <div class="card-header">
+        <h3><i class="fas fa-list"></i> Recent Reservations</h3>
+        <a href="{{ url_for('add_reservation') }}" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> New Reservation
+        </a>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Type</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in recent_reservations %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.guest_name }}</td>
+                <td>{{ r.room_number }}</td>
+                <td>{{ r.room_type }}</td>
+                <td>{{ r.checkin_date }}</td>
+                <td>{{ r.checkout_date }}</td>
+                <td><span class="badge badge-{{ r.status|lower|replace(' ','') }}">{{ r.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center">No reservations yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

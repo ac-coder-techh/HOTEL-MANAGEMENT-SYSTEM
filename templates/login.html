@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login — Smart Hotel Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-hotel"></i>
+                <h1>Smart Hotel</h1>
+                <p>Management System</p>
+            </div>
+
+            <!-- Role Tabs -->
+            <div class="login-tabs">
+                <button class="login-tab active" onclick="switchTab('admin')">
+                    <i class="fas fa-user-shield"></i> Admin
+                </button>
+                <button class="login-tab" onclick="switchTab('staff')">
+                    <i class="fas fa-user-tie"></i> Staff
+                </button>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    <i class="fas fa-exclamation-circle"></i> {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <input type="hidden" name="role_tab" id="role_tab" value="admin">
+                <div class="login-tab-label" id="tab-label">Sign in as Administrator</div>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="username" placeholder="Username" required autofocus>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+            <p class="login-hint" id="login-hint">Admin default: admin / admin123</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(role) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            event.target.closest('.login-tab').classList.add('active');
+            document.getElementById('role_tab').value = role;
+            if (role === 'admin') {
+                document.getElementById('tab-label').textContent = 'Sign in as Administrator';
+                document.getElementById('login-hint').textContent = 'Admin default: admin / admin123';
+            } else {
+                document.getElementById('tab-label').textContent = 'Sign in as Staff';
+                document.getElementById('login-hint').textContent = 'Use your staff credentials to login';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Guests — Smart Hotel{% endblock %}
+{% block page_title %}Guest Records{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-users"></i> All Guests</h3>
+        <a href="{{ url_for('add_guest') }}" class="btn btn-primary btn-sm">
+            <i class="fas fa-user-plus"></i> Add Guest
+        </a>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>ID Type</th>
+                <th>ID Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for g in guests %}
+            <tr>
+                <td>{{ g.id }}</td>
+                <td><strong>{{ g.first_name }} {{ g.last_name }}</strong></td>
+                <td>{{ g.email or '—' }}</td>
+                <td>{{ g.phone or '—' }}</td>
+                <td>{{ g.address or '—' }}</td>
+                <td>{{ g.id_type or '—' }}</td>
+                <td>{{ g.id_number or '—' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('edit_guest', guest_id=g.id) }}" class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="text-center">No guests found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

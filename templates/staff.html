@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Staff — Smart Hotel{% endblock %}
+{% block page_title %}Staff Accounts{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-user-shield"></i> Staff</h3>
+        <a href="{{ url_for('add_staff') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Staff</a>
+    </div>
+    <table class="table">
+        <thead>
+            <tr><th>#</th><th>Username</th><th>Full Name</th><th>Role</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+            {% for s in staff %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.username }}</td>
+                <td>{{ s.full_name }}</td>
+                <td><span class="badge badge-{{ s.role|lower }}">{{ s.role }}</span></td>
+                <td>{{ s.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

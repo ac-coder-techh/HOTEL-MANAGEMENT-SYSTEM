@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}New Reservation — Smart Hotel{% endblock %}
+{% block page_title %}New Reservation{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <form method="POST">
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label>Select Guest</label>
+                <select name="guest_id" required>
+                    <option value="">— Select Guest —</option>
+                    {% for g in guests %}
+                    <option value="{{ g.id }}">{{ g.full_name }}</option>
+                    {% endfor %}
+                </select>
+                <small><a href="{{ url_for('add_guest') }}" target="_blank">+ Add new guest first</a></small>
+            </div>
+            <div class="form-group full-width">
+                <label>Select Available Room</label>
+                <select name="room_id" required>
+                    <option value="">— Select Room —</option>
+                    {% for r in rooms %}
+                    <option value="{{ r.id }}">Room {{ r.room_number }} — {{ r.room_type }} — ₱{{ "{:,.2f}".format(r.price) }}/night</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Check-In Date</label>
+                <input type="date" name="checkin_date" required>
+            </div>
+            <div class="form-group">
+                <label>Check-Out Date</label>
+                <input type="date" name="checkout_date" required>
+            </div>
+            <div class="form-group full-width">
+                <label>Special Request (optional)</label>
+                <textarea name="special_request" rows="3" placeholder="e.g. Early check-in, extra bed, etc."></textarea>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a href="{{ url_for('reservations') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Confirm Reservation</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

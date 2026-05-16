@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Billing — Smart Hotel{% endblock %}
+{% block page_title %}Billing & Payments{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-file-invoice-dollar"></i> All Bills</h3>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Room Charge</th>
+                <th>Extras</th>
+                <th>Tax (12%)</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in billing %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td><strong>{{ b.guest_name }}</strong></td>
+                <td>{{ b.room_number }}</td>
+                <td>{{ b.checkin_date }}</td>
+                <td>{{ b.checkout_date }}</td>
+                <td>₱{{ "{:,.2f}".format(b.room_charge) }}</td>
+                <td>₱{{ "{:,.2f}".format(b.extra_charges) }}</td>
+                <td>₱{{ "{:,.2f}".format(b.tax_amount) }}</td>
+                <td><strong>₱{{ "{:,.2f}".format(b.total_amount) }}</strong></td>
+                <td><span class="badge badge-{{ b.payment_status|lower }}">{{ b.payment_status }}</span></td>
+                <td>
+                    {% if b.payment_status != 'Paid' %}
+                    <a href="{{ url_for('pay_bill', bill_id=b.id) }}" class="btn btn-sm btn-green">
+                        <i class="fas fa-money-bill-wave"></i> Pay
+                    </a>
+                    {% else %}
+                    <span class="text-muted">{{ b.payment_method }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="11" class="text-center">No billing records found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
